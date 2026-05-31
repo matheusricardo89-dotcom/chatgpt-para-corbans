@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ChatGPT para CORBANs: WhatsApp, Prompts e Vendas com IA</title>
+    <meta name="description" content="Pare de improvisar no WhatsApp. Use IA para atender, argumentar e fazer follow-up como um CORBAN moderno." />
+    <style>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 18% 10%, rgba(40, 168, 255, .24), transparent 460px),
+          radial-gradient(circle at 82% 6%, rgba(35, 247, 167, .18), transparent 460px),
+          linear-gradient(180deg, #030506 0%, #080d10 48%, #030506 100%);
+        color: #f5fbff;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+      .grid-bg {
+        position: fixed; inset: 0; pointer-events: none; opacity: .68;
+        background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: linear-gradient(to bottom, black, transparent 76%);
+      }
+      .glass {
+        border: 1px solid rgba(255,255,255,.1);
+        background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.045));
+        backdrop-filter: blur(18px);
+        box-shadow: 0 24px 80px rgba(0,0,0,.36);
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #fff, #83dbff 44%, #23f7a7);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .premium {
+        position: relative;
+        border: 1px solid rgba(255,255,255,.1);
+        box-shadow: 0 0 60px rgba(35,247,167,.16), 0 0 90px rgba(40,168,255,.13);
+      }
+      nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .logo {
+        width: 42px; height: 42px; border-radius: 8px;
+        background: linear-gradient(135deg, #28a8ff, #23f7a7);
+        color: #030506; display: grid; place-items: center; font-weight: 950;
+        box-shadow: 0 0 55px rgba(35,247,167,.22);
+      }
+      .nav-cta { border: 1px solid rgba(35,247,167,.42); border-radius: 8px; padding: 10px 16px; color: #23f7a7; font-size: 14px; font-weight: 800; }
+      .hero { position: relative; z-index: 1; display: grid; grid-template-columns: .95fr 1.05fr; gap: 54px; align-items: center; min-height: calc(100vh - 86px); padding: 26px 0 72px; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.06); border-radius: 999px; padding: 10px 13px; color: rgba(255,255,255,.72); font-size: 12px; font-weight: 750; }
+      h1 { margin: 22px 0 0; font-size: clamp(42px, 6vw, 78px); line-height: 1.03; letter-spacing: 0; }
+      h2 { margin: 14px 0 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.05; letter-spacing: 0; }
+      p { color: rgba(255,255,255,.68); line-height: 1.75; }
+      .sub { max-width: 650px; font-size: 18px; margin-top: 24px; }
+      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+      .btn { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; padding: 14px 20px; font-size: 14px; font-weight: 900; transition: transform .2s ease, border-color .2s ease; }
+      .btn:hover { transform: translateY(-2px); }
+      .primary { background: linear-gradient(90deg, #28a8ff, #23f7a7); color: #031015; box-shadow: 0 0 60px rgba(35,247,167,.19); }
+      .secondary { border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #fff; }
+      .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+      .badge { border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.045); border-radius: 8px; padding: 10px 12px; color: rgba(255,255,255,.68); font-size: 12px; font-weight: 750; }
+      .mock { position: relative; border-radius: 18px; background: rgba(8,13,16,.82); padding: 8px; }
+      .float { position: absolute; z-index: 4; width: 190px; border: 1px solid rgba(35,247,167,.3); background: rgba(8,13,16,.82); backdrop-filter: blur(15px); border-radius: 10px; padding: 13px; box-shadow: 0 0 60px rgba(35,247,167,.16); animation: float 5s ease-in-out infinite; }
+      .float.right { right: -4px; bottom: 62px; border-color: rgba(40,168,255,.32); animation-duration: 6s; animation-direction: reverse; }
+      .float.left { left: -16px; top: 62px; }
+      @keyframes float { 50% { transform: translateY(-12px); } }
+      .window { overflow: hidden; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: #05090b; }
+      .bar { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.04); }
+      .dots { display: flex; gap: 8px; }
+      .dot { width: 10px; height: 10px; border-radius: 999px; }
+      .mock-body { display: grid; grid-template-columns: .9fr 1.25fr; gap: 16px; padding: 16px; }
+      .panel { border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.045); border-radius: 10px; padding: 14px; }
+      .progress { height: 8px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+      .progress span { display: block; height: 100%; background: linear-gradient(90deg, #28a8ff, #23f7a7); border-radius: 999px; }
+      .stats { position: relative; z-index: 1; border-block: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+      .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; padding: 32px 0; }
+      .stat { border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.2); border-radius: 12px; padding: 18px; text-align: center; }
+      section { position: relative; z-index: 1; padding: 86px 0; }
+      .section-head { max-width: 780px; margin: 0 auto 44px; text-align: center; }
+      .eyebrow { color: #23f7a7; text-transform: uppercase; letter-spacing: .22em; font-size: 13px; font-weight: 900; }
+      .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+      .card { min-height: 132px; border-radius: 14px; padding: 20px; transition: transform .2s ease; }
+      .card:hover { transform: translateY(-6px); }
+      .icon { color: #23f7a7; font-weight: 950; font-size: 22px; }
+      .accordion { max-width: 790px; margin: 0 auto; display: grid; gap: 12px; }
+      .module { border-radius: 14px; padding: 20px; }
+      .module strong { display: block; color: white; margin-bottom: 10px; }
+      .terminal-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 34px; align-items: start; }
+      .terminal { overflow: hidden; border-radius: 18px; border: 1px solid rgba(40,168,255,.22); background: #04080a; box-shadow: inset 0 0 32px rgba(35,247,167,.07), 0 0 80px rgba(40,168,255,.11); }
+      .code { border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.35); border-radius: 10px; padding: 16px; margin: 14px; }
+      code { color: rgba(255,255,255,.76); font-family: "SFMono-Regular", Consolas, monospace; font-size: 13px; line-height: 1.65; }
+      .strategy { border-radius: 22px; padding: clamp(28px, 5vw, 58px); background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.04), rgba(35,247,167,.04)); }
+      .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+      .pricing { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; align-items: center; }
+      .price-card { border-radius: 20px; background: rgba(8,13,16,.86); padding: 8px; }
+      .price-inner { border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.36); border-radius: 14px; padding: 30px; }
+      .price { display: flex; align-items: end; gap: 10px; margin: 10px 0 28px; }
+      .price b { font-size: clamp(44px, 6vw, 58px); line-height: 1; }
+      .included { display: grid; gap: 13px; margin: 24px 0; }
+      .included div { color: rgba(255,255,255,.78); }
+      .checkout { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+      footer { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.08); padding: 42px 0; color: rgba(255,255,255,.52); }
+      .footer-flex { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      @media (max-width: 920px) {
+        .hero, .terminal-grid, .pricing { grid-template-columns: 1fr; }
+        .cards, .stats-grid, .checkout { grid-template-columns: repeat(2, 1fr); }
+        .three { grid-template-columns: 1fr; }
+        .float { display: none; }
+      }
+      @media (max-width: 560px) {
+        .wrap { width: min(100% - 28px, 1180px); }
+        .nav-cta { display: none; }
+        .cards, .stats-grid, .checkout, .mock-body { grid-template-columns: 1fr; }
+        .actions .btn { width: 100%; }
+        .badges { display: grid; grid-template-columns: 1fr 1fr; }
+        .footer-flex { align-items: flex-start; flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-bg"></div>
+    <nav class="wrap">
+      <a class="brand" href="#">
+        <span class="logo">FS</span>
+        <span><b>FullService Tech</b><br /><small style="color:rgba(255,255,255,.48)">Aceleradora CORBAN</small></span>
+      </a>
+      <a class="nav-cta" href="https://pay.kiwify.com.br/Tuig0rR">Acessar curso</a>
+    </nav>
+
+    <main>
+      <header class="hero wrap">
+        <div>
+          <span class="pill">✦ A primeira aceleradora focada em CORBANs do Brasil.</span>
+          <h1>Pare de improvisar no WhatsApp. <span class="gradient-text">Use IA como um CORBAN moderno.</span></h1>
+          <p class="sub">Curso prático para quem vende crédito, FGTS, consignado, benefícios ou soluções financeiras pelo WhatsApp e quer ganhar velocidade com ChatGPT.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://pay.kiwify.com.br/Tuig0rR">Quero acessar por R$ 29,90 →</a>
+            <a class="btn secondary" href="#modulos">Ver módulos →</a>
+          </div>
+          <div class="badges">
+            <span class="badge">✓ 7 módulos</span>
+            <span class="badge">✓ 21 aulas curtas</span>
+            <span class="badge">✓ Prompts copiáveis</span>
+            <span class="badge">✓ Acesso por 1 ano</span>
+          </div>
+        </div>
+        <div class="mock premium">
+          <div class="float left"><b style="color:#23f7a7">WhatsApp IA</b><p style="font-size:12px;margin:8px 0 0">Olá, Ana. Fiz uma simulação atualizada e encontrei uma condição melhor para hoje.</p></div>
+          <div class="float right"><small>Prompt pronto</small><div style="margin-top:9px;background:rgba(0,0,0,.4);padding:9px;border-radius:8px;color:#23f7a7;font-family:monospace;font-size:11px">gerar_script("FGTS")</div></div>
+          <div class="window">
+            <div class="bar"><div class="dots"><i class="dot" style="background:#ff6464"></i><i class="dot" style="background:#ffd166"></i><i class="dot" style="background:#23f7a7"></i></div><small>FullService OS</small></div>
+            <div class="mock-body">
+              <div>
+                <div class="panel"><b>Atendimento IA</b><br /><br /><div class="progress"><span style="width:74%"></span></div></div><br />
+                <div class="panel"><b>Scripts de venda</b><br /><br /><div class="progress"><span style="width:82%"></span></div></div><br />
+                <div class="panel"><b>Esteira CORBAN</b><br /><br /><div class="progress"><span style="width:90%"></span></div></div>
+              </div>
+              <div class="panel" style="background:rgba(0,0,0,.35)">
+                <small style="color:#23f7a7;letter-spacing:.2em">DASHBOARD</small>
+                <h3>Conversas em venda</h3>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                  <div class="panel"><small>Leads</small><br /><b>128</b></div>
+                  <div class="panel"><small>Retorno</small><br /><b>43%</b></div>
+                  <div class="panel"><small>Pix</small><br /><b>R$29,90</b></div>
+                </div>
+                <p style="font-size:13px">✦ Crie uma abordagem para consignado CLT</p>
+                <p style="font-size:13px">✦ Resuma objeções do cliente em 3 pontos</p>
+                <p style="font-size:13px">✦ Monte follow-up para saque-aniversário</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="wrap stats-grid">
+          <div class="stat"><b>7 módulos</b><br /><small>jornada prática</small></div>
+          <div class="stat"><b>R$ 29,90</b><br /><small>acesso completo</small></div>
+          <div class="stat"><b>21 aulas</b><br /><small>curtas e diretas</small></div>
+          <div class="stat"><b>Pix/cartão</b><br /><small>checkout Kiwify</small></div>
+          <div class="stat"><b>1 ano</b><br /><small>de acesso</small></div>
+        </div>
+      </div>
+
+      <section class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">O improviso ficou caro</div>
+          <h2>O mercado mudou. O CORBAN que depende só do impulso perde velocidade.</h2>
+          <p>Cliente mais desconfiado, produtos mudando rápido, WhatsApp cheio de conversa parada e follow-up esquecido. A IA entra para dar padrão, clareza e agilidade sem substituir o vendedor.</p>
+        </div>
+        <div class="cards">
+          <div class="card glass"><div class="icon">?</div><h3>Cliente pergunta e você trava</h3></div>
+          <div class="card glass"><div class="icon">WA</div><h3>Conversa parada no WhatsApp</h3></div>
+          <div class="card glass"><div class="icon">↻</div><h3>Follow-up esquecido</h3></div>
+          <div class="card glass"><div class="icon">%</div><h3>Produto muda e falta argumento</h3></div>
+          <div class="card glass"><div class="icon">AI</div><h3>IA vira apoio de atendimento</h3></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">O que você recebe</div>
+          <h2>Uma oferta simples, barata e cheia de material prático.</h2>
+        </div>
+        <div class="cards">
+          <div class="card glass"><div class="icon">01</div><h3>Curso completo</h3><p>7 módulos e 21 aulas curtas.</p></div>
+          <div class="card glass"><div class="icon">02</div><h3>Biblioteca de prompts</h3><p>Modelos para copiar, adaptar e usar.</p></div>
+          <div class="card glass"><div class="icon">03</div><h3>Exercícios práticos</h3><p>Uma aplicação por módulo.</p></div>
+          <div class="card glass"><div class="icon">04</div><h3>Ebook de apoio</h3><p>Resumo organizado do método.</p></div>
+          <div class="card glass"><div class="icon">05</div><h3>Dicionário do CORBAN</h3><p>Banco, fintech, crédito e tecnologia sem enrolação.</p></div>
+          <div class="card glass"><div class="icon">06</div><h3>Prova final</h3><p>Fixação simples para concluir.</p></div>
+          <div class="card glass"><div class="icon">07</div><h3>Acesso por 1 ano</h3><p>Disponível por 12 meses.</p></div>
+        </div>
+      </section>
+
+      <section id="modulos" style="background:linear-gradient(180deg,transparent,rgba(255,255,255,.025),transparent)">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="eyebrow" style="color:#28a8ff">Módulos do curso</div>
+            <h2>Conteúdo com cara de ebook premium e aplicação de campo.</h2>
+          </div>
+          <div class="accordion">
+            <div class="module glass"><strong>Módulo 0 - Comece sem medo: Setup</strong><p>O que é o ChatGPT na prática, como conversar com a IA e quais dados nunca colocar na ferramenta.</p></div>
+            <div class="module glass"><strong>Módulo 1 - O novo CORBAN com IA: Mindset</strong><p>Por que o improviso está ficando caro, por que o WhatsApp virou balcão e como a IA ajuda sem substituir o vendedor.</p></div>
+            <div class="module glass"><strong>Módulo 2 - WhatsApp que responde mais rápido: Prompt</strong><p>Mensagens claras em segundos, ajuste de tom e atendimento com cara humana.</p></div>
+            <div class="module glass"><strong>Módulo 3 - Argumentos que destravam conversas: Pitch</strong><p>Como responder “vou pensar”, “não confio” e explicar proposta com clareza.</p></div>
+            <div class="module glass"><strong>Módulo 4 - Follow-up que recupera oportunidades: Follow-up</strong><p>Quando chamar de novo, como não parecer chato e como reativar cliente parado.</p></div>
+            <div class="module glass"><strong>Módulo 5 - Scripts para produtos financeiros: Script</strong><p>Modelos para FGTS, CLT, consignado, benefícios e soluções financeiras.</p></div>
+            <div class="module glass"><strong>Módulo 6 - Sua rotina comercial com IA: Playbook</strong><p>Como organizar prompts, criar padrão de atendimento e montar seu playbook de vendas com IA.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="strategy premium">
+          <div class="eyebrow">Bônus forte</div>
+          <h2>Dicionário do CORBAN Moderno.</h2>
+          <p>Banco, fintech, crédito, tecnologia e inglês corporativo explicados em português direto. Para o CORBAN não ficar perdido quando ouvir lead, pipeline, API, PDD, SCR, KYC, compliance, dashboard, CRM ou playbook.</p>
+          <div class="three">
+            <div class="panel"><b>Inglês comercial</b><p>lead, pitch, follow-up, pipeline, CRM.</p></div>
+            <div class="panel"><b>Crédito e banco</b><p>margem, averbação, CET, esteira, formalização.</p></div>
+            <div class="panel"><b>Risco e tecnologia</b><p>PDD, BACEN, SCR, KYC, LGPD, API, webhook.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap terminal-grid">
+        <div>
+          <div class="eyebrow">Prompts exclusivos</div>
+          <h2>Prompts para copiar, adaptar e usar no atendimento.</h2>
+          <p>O objetivo não é parecer robô. É ter ponto de partida para responder melhor, argumentar com clareza e não deixar oportunidade morrer no WhatsApp.</p>
+        </div>
+        <div class="terminal">
+          <div class="bar"><small>prompt-studio.ts</small><small style="color:#23f7a7">AI READY</small></div>
+          <div class="code"><b style="color:#28a8ff">WhatsApp de reativação</b><br /><code><span style="color:#23f7a7">prompt</span> = "Crie uma mensagem curta para reativar um cliente CORBAN que simulou crédito há 15 dias e não respondeu."</code></div>
+          <div class="code"><b style="color:#28a8ff">Quebra de objeção</b><br /><code><span style="color:#23f7a7">prompt</span> = "Responda a objeção 'vou pensar' para uma proposta de FGTS, mantendo confiança e urgência ética."</code></div>
+          <div class="code"><b style="color:#28a8ff">Script CLT</b><br /><code><span style="color:#23f7a7">prompt</span> = "Monte um roteiro de atendimento para trabalhador CLT interessado em benefício."</code></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="strategy premium">
+          <div class="eyebrow">Visão estratégica</div>
+          <h2>A maioria ainda vai descobrir isso tarde.</h2>
+          <p>O CORBAN que aprende IA agora ganha velocidade antes disso virar obrigação. Não é sobre virar programador. É sobre aprender a pedir certo para ter mensagens, scripts, argumentos e follow-ups melhores no dia a dia.</p>
+          <div class="three">
+            <div class="panel"><b>Relacionamento</b></div>
+            <div class="panel"><b>Retenção</b></div>
+            <div class="panel"><b>Ecossistema CORBAN</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="preco" class="wrap pricing">
+        <div>
+          <div class="eyebrow" style="color:#28a8ff">Oferta de lançamento</div>
+          <h2>Menos de R$ 30 para parar de improvisar no WhatsApp.</h2>
+          <p>Curso, prompts, exercícios, ebook, dicionário e prova final em uma oferta simples para validar uma habilidade que já está entrando na rotina comercial.</p>
+        </div>
+        <div class="price-card premium">
+          <div class="price-inner">
+            <b style="color:#23f7a7">Curso completo</b>
+            <div class="price"><b>R$ 29,90</b><span style="color:rgba(255,255,255,.5)">pagamento único</span></div>
+            <div class="included">
+              <div>✓ Curso completo</div><div>✓ Biblioteca de prompts</div><div>✓ Exercícios práticos</div><div>✓ Ebook de apoio</div><div>✓ Dicionário do CORBAN Moderno</div><div>✓ Prova final</div><div>✓ Acesso válido por 1 ano</div>
+            </div>
+            <a class="btn primary" style="width:100%" href="https://pay.kiwify.com.br/Tuig0rR">Começar agora →</a>
+            <p style="font-size:12px">✓ Pagamento seguro &nbsp; ✓ Pix ou cartão &nbsp; ✓ Acesso imediato</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="checkout" class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Checkout flow</div>
+          <h2>Da compra à área de membros em poucos passos.</h2>
+        </div>
+        <div class="checkout">
+          <div class="card glass"><small>01</small><h3>Cadastro</h3><div class="progress"><span style="width:44%"></span></div></div>
+          <div class="card glass"><small>02</small><h3>Login</h3><div class="progress"><span style="width:56%"></span></div></div>
+          <div class="card glass"><small>03</small><h3>Checkout</h3><div class="progress"><span style="width:68%"></span></div></div>
+          <div class="card glass"><small>04</small><h3>Pix/cartão</h3><div class="progress"><span style="width:80%"></span></div></div>
+          <div class="card glass"><small>05</small><h3>Área de membros</h3><div class="progress"><span style="width:92%"></span></div></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Perguntas que destravam a compra.</h2>
+        </div>
+        <div class="accordion">
+          <div class="module glass"><strong>Preciso entender de tecnologia?</strong><p>Não. O curso foi pensado para CORBANs que usam WhatsApp no dia a dia e querem aprender IA do jeito mais simples possível.</p></div>
+          <div class="module glass"><strong>Serve para quem está começando?</strong><p>Sim. O curso ajuda principalmente quem quer ganhar padrão, clareza e velocidade no atendimento.</p></div>
+          <div class="module glass"><strong>O ChatGPT vai vender por mim?</strong><p>Não. A IA não substitui o vendedor. Ela ajuda você a criar mensagens, argumentos, scripts e follow-ups melhores.</p></div>
+          <div class="module glass"><strong>Posso usar para FGTS, CLT, consignado e benefícios?</strong><p>Sim. O curso traz exemplos e scripts adaptáveis para produtos financeiros comuns no dia a dia do CORBAN.</p></div>
+          <div class="module glass"><strong>Por quanto tempo tenho acesso?</strong><p>O acesso é válido por 1 ano a partir da compra.</p></div>
+          <div class="module glass"><strong>Como recebo o acesso?</strong><p>Após o pagamento, você recebe as instruções de acesso pela plataforma de compra.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-flex">
+        <div><b style="color:white">FullService Tech</b><br />IA aplicada ao mercado CORBAN.</div>
+        <a style="color:#23f7a7;font-weight:900" href="https://pay.kiwify.com.br/Tuig0rR">Quero acessar por R$ 29,90</a>
+      </div>
+    </footer>
+  </body>
+</html>
